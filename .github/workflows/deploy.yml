@@ -26,14 +26,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       - name: Build production bundle
         env:
-          # Automatically matches the repository name (e.g. /BikeSale/)
+          # Automatically matches the repository name (e.g. /bikesalegemini/)
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
 

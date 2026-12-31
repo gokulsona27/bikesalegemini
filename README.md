@@ -104,20 +104,20 @@ BikeSale/
    - Visit your live site at:
 
      ```text
-     https://<your-username>.github.io/BikeSale/
+     https://gokulsona27.github.io/bikesalegemini/
      ```
 
-   The workflow automatically sets `VITE_BASE_PATH=/${{ github.event.repository.name }}/`, so if you name your repository something other than `BikeSale`, assets will still resolve automatically.
+   The workflow automatically sets `VITE_BASE_PATH=/${{ github.event.repository.name }}/`, and production builds also default to relative `./` paths so assets load properly under any repository name.
 
 ## Alternative: Manual Deploy with `gh-pages`
 
-1. Update `"homepage"` in `package.json` with your GitHub username and repository name:
+1. Confirm `"homepage"` in `package.json` matches your repository URL:
 
    ```json
-   "homepage": "https://<your-username>.github.io/BikeSale"
+   "homepage": "https://gokulsona27.github.io/bikesalegemini"
    ```
 
-2. If your repository name differs from `BikeSale`, update the `build:gh-pages` script in `package.json` to match (`/YourRepoName/`).
+2. If you rename the repository, update the `build:gh-pages` script in `package.json` to match (`/YourRepoName/`).
 
 3. Run:
 
@@ -126,6 +126,11 @@ BikeSale/
    ```
 
 4. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch** → `gh-pages` → `/ (root)`.
+
+## Troubleshooting: Blank White Page on GitHub Pages
+
+- **Wrong Pages Source**: Make sure **Settings → Pages → Source** is set to **GitHub Actions** (or **Deploy from a branch → `gh-pages`** if you ran `npm run deploy`). Selecting `main` serves raw unbuilt `/src/main.tsx` and shows a blank page.
+- **Asset path mismatch**: Always rebuild after changing the repository name; `vite.config.ts` defaults to relative `./` paths on build so bundled assets resolve cleanly under `/bikesalegemini/`.
 
 ## Demo Promo Codes
 

@@ -4,13 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
-  // Match your GitHub repository name for GitHub Pages deployment (e.g. '/BikeSale/').
-  // In GitHub Actions, VITE_BASE_PATH is set automatically from the repository name.
-  // Defaults to '/' during local development and root-domain hosting.
-  const isGitHubPages =
-    process.env.GITHUB_ACTIONS === 'true' || process.env.DEPLOY_TARGET === 'gh-pages';
-  const base = process.env.VITE_BASE_PATH ?? (isGitHubPages ? '/BikeSale/' : '/');
+export default defineConfig(({command}) => {
+  // Uses relative './' paths in production builds so the app works under any
+  // GitHub Pages subpath (e.g. /bikesalegemini/) and root domains alike.
+  // Override explicitly with VITE_BASE_PATH=/bikesalegemini/ if needed.
+  const base = process.env.VITE_BASE_PATH ?? (command === 'build' ? './' : '/');
 
   return {
     base,
