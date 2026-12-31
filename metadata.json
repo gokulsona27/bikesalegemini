@@ -1,0 +1,6 @@
+{
+  "name": "BikeSale",
+  "description": "Modern responsive e-commerce storefront for browsing, comparing, and purchasing mountain, road, electric, hybrid, and kids bicycles plus cycling accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
